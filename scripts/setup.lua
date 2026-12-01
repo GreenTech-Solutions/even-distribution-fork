@@ -321,6 +321,8 @@ setup.on_research_reversed = setup.on_research_finished
 setup.on_research_started  = setup.on_research_finished
 
 function setup.enableLogisticsTab(force)
+	-- Only player forces have a logistics tab; the enemy force of Castra Prime researches on its own.
+	if force.name == "enemy" or force.name == "neutral" then return end
  	if force.technologies["enable-logistics-tab"] and not setup.hasLogisticSlots(force) then
 		local enabled = not settings.global["disable-inventory-cleanup"].value
         force.technologies["enable-logistics-tab"].researched = enabled
